@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!--
+    FLASHLINE PERFORMANCE CASE STUDY
+    --------------------------------
+    Performance budget:
+    - Target: sub-1-second load on 4G, Lighthouse Performance 95+, <300 KB total.
+    - One document / one request: all CSS and SVG icons are embedded in this file.
+    - No external fonts: the system UI stack avoids font downloads and layout shift.
+    - No frameworks and no JavaScript: every interaction works with native HTML/CSS.
+    - No raster images, video, trackers, analytics, or third-party origins.
+    - SVG icons use currentColor and compact paths; decorative graphics are CSS only.
+    - CSS is intentionally small, selectors are shallow, and layout uses Grid/Flexbox.
+    - Transitions are limited to transform/color, last 160ms, and never animate layout.
+    - prefers-reduced-motion removes animation and smooth scrolling.
+    - The page is usable before CSS finishes: semantic landmarks and native anchors.
+    - System colors, visible focus states, and high contrast reduce accessibility cost.
+    - Proof figures are declared product targets, not live telemetry.
+
+    Palette: Ink #0B0D0C, Signal #C7FF3D, Paper #F4F5EF.
+    Type: system-ui, body 400, headings 800. No font pairing or font requests.
+  -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0B0D0C">
+  <meta name="description" content="Flashline is the lightning-fast ticket-drop queue built for the exact second demand hits.">
+  <title>Flashline — First in. Fast out.</title>
+  <style>
+    :root{--ink:#0b0d0c;--signal:#c7ff3d;--paper:#f4f5ef;--line:rgba(244,245,239,.18);--max:1180px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--ink);color:var(--paper);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    button,a{-webkit-tap-highlight-color:transparent}
+    .wrap{width:min(calc(100% - 40px),var(--max));margin-inline:auto}
+    .skip{position:absolute;left:12px;top:-60px;padding:10px 14px;background:var(--signal);color:var(--ink);font-weight:800;z-index:10}
+    .skip:focus{top:12px}
+    header{height:76px;border-bottom:1px solid var(--line)}
+    nav{height:100%;display:flex;align-items:center;justify-content:space-between}
+    .logo{display:inline-flex;align-items:center;gap:10px;font-size:1.04rem;font-weight:800;letter-spacing:-.03em}
+    .mark{width:14px;height:24px;background:var(--signal);clip-path:polygon(43% 0,100% 0,62% 40%,100% 40%,22% 100%,43% 55%,0 55%)}
+    .navlinks{display:flex;align-items:center;gap:28px;font-size:.88rem;font-weight:700}
+    .navlinks a{transition:color 160ms ease}
+    .navlinks a:hover{color:var(--signal)}
+    .nav-cta{padding:9px 14px;border:1px solid var(--line)}
+    .hero{min-height:690px;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.65fr);align-items:center;gap:70px;padding-block:90px}
+    .eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 24px;color:var(--signal);font-size:.74rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:26px;height:2px;background:currentColor}
+    h1,h2,h3,p{margin-top:0}
+    h1{max-width:770px;margin-bottom:28px;font-size:clamp(4rem,9vw,8.2rem);line-height:.82;letter-spacing:-.075em;font-weight:800}
+    h1 span{display:block;color:var(--signal)}
+    .lead{max-width:590px;margin-bottom:36px;color:rgba(244,245,239,.72);font-size:clamp(1.05rem,2vw,1.28rem)}
+    .button{display:inline-flex;align-items:center;gap:26px;padding:16px 18px 16px 20px;background:var(--signal);color:var(--ink);font-size:.88rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;transition:transform 160ms ease,box-shadow 160ms ease}
+    .button:after{content:"→";font-size:1.2rem;line-height:1}
+    .button:hover{transform:translateY(-2px);box-shadow:0 7px 0 rgba(199,255,61,.18)}
+    .button:active{transform:translateY(0)}
+    :focus-visible{outline:3px solid var(--signal);outline-offset:4px}
+    .queue{position:relative;border:1px solid var(--line);padding:18px;background:#111411;box-shadow:18px 18px 0 var(--signal)}
+    .queue-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    .live{display:flex;align-items:center;gap:7px;color:var(--signal)}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--signal);animation:pulse 1.4s ease-in-out infinite}
+    .ticket{padding:38px 4px 22px}
+    .ticket-label{margin-bottom:8px;color:rgba(244,245,239,.5);font-size:.7rem;text-transform:uppercase;letter-spacing:.12em}
+    .ticket h2{margin-bottom:6px;font-size:clamp(2rem,4vw,3.5rem);line-height:1;letter-spacing:-.055em}
+    .ticket p{color:rgba(244,245,239,.6);font-size:.85rem}
+    .progress{height:4px;margin:32px 0 14px;background:rgba(244,245,239,.12);overflow:hidden}
+    .progress span{display:block;width:78%;height:100%;background:var(--signal);animation:load 1s cubic-bezier(.2,.8,.2,1) both}
+    .queue-meta{display:flex;justify-content:space-between;color:rgba(244,245,239,.64);font-size:.72rem}
+    .queue-meta strong{color:var(--paper)}
+    .ticker{border-block:1px solid var(--line);overflow:hidden}
+    .ticker-inner{display:flex;justify-content:space-between;gap:30px;padding-block:16px;color:rgba(244,245,239,.55);font-size:.67rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap}
+    .ticker b{color:var(--signal)}
+    section{scroll-margin-top:28px}
+    .why{display:grid;grid-template-columns:.7fr 1fr;gap:100px;padding-block:140px}
+    .kicker{color:var(--signal);font-size:.71rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+    .why h2,.cta h2{margin-bottom:26px;font-size:clamp(2.7rem,5.2vw,5.4rem);line-height:.96;letter-spacing:-.055em}
+    .why-copy{padding-top:35px}
+    .why-copy p{max-width:590px;color:rgba(244,245,239,.65);font-size:1.12rem}
+    .why-copy strong{color:var(--paper)}
+    .features{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+    .feature{min-height:290px;padding:36px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background-color 160ms ease}
+    .feature:hover{background:#111411}
+    .icon{display:grid;place-items:center;width:44px;height:44px;margin-bottom:64px;border:1px solid var(--signal);color:var(--signal)}
+    .icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:square;stroke-linejoin:miter}
+    .feature h3{margin-bottom:10px;font-size:1.35rem;letter-spacing:-.035em}
+    .feature p{max-width:420px;margin:0;color:rgba(244,245,239,.58);font-size:.92rem}
+    .proof{margin-top:140px;background:var(--signal);color:var(--ink)}
+    .proof-head{display:flex;align-items:end;justify-content:space-between;gap:30px;padding-block:48px 30px;border-bottom:1px solid rgba(11,13,12,.25)}
+    .proof-head h2{margin:0;font-size:clamp(2rem,4vw,4rem);line-height:1;letter-spacing:-.05em}
+    .proof-head p{max-width:410px;margin:0;font-size:.78rem;font-weight:650}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr)}
+    .stat{padding:45px 0 50px;border-right:1px solid rgba(11,13,12,.25)}
+    .stat+.stat{padding-left:40px}
+    .stat:last-child{border:0}
+    .number{display:block;font-size:clamp(3.5rem,7vw,7.3rem);font-weight:800;line-height:.86;letter-spacing:-.075em}
+    .unit{font-size:.4em;letter-spacing:-.02em}
+    .stat-label{display:block;margin-top:20px;font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    .cta{display:grid;grid-template-columns:1fr auto;align-items:end;gap:50px;padding-block:140px}
+    .cta h2{max-width:760px;margin:10px 0 0}
+    footer{border-top:1px solid var(--line)}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;min-height:100px;color:rgba(244,245,239,.52);font-size:.73rem}
+    .footer-inner a{color:var(--paper);font-weight:700}
+    @keyframes pulse{50%{opacity:.3;transform:scale(.75)}}
+    @keyframes load{from{transform:translateX(-100%)}}
+    @media (max-width:800px){
+      .wrap{width:min(calc(100% - 28px),var(--max))}.navlinks>a:first-child{display:none}.navlinks{gap:12px}
+      .hero{min-height:auto;grid-template-columns:1fr;gap:60px;padding-block:75px 90px}h1{font-size:clamp(3.8rem,19vw,6rem)}
+      .queue{max-width:500px;margin-right:16px}.ticker-inner span:nth-child(n+3){display:none}
+      .why{grid-template-columns:1fr;gap:18px;padding-block:100px}.why-copy{padding-top:0}
+      .features{grid-template-columns:1fr}.feature{min-height:250px}.icon{margin-bottom:45px}
+      .proof{margin-top:100px}.proof-head{display:block}.proof-head p{margin-top:18px}
+      .stats{grid-template-columns:1fr}.stat,.stat+.stat{padding:34px 0;border-right:0;border-bottom:1px solid rgba(11,13,12,.25)}
+      .stat:last-child{border-bottom:0}.cta{grid-template-columns:1fr;align-items:start;padding-block:100px}.cta .button{justify-self:start}
+    }
+    @media (max-width:430px){header{height:68px}.nav-cta{padding:7px 10px}.feature{padding:28px}.footer-inner{align-items:flex-start;flex-direction:column;justify-content:center;gap:7px}}
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav class="wrap" aria-label="Primary navigation">
+      <a class="logo" href="#top" aria-label="Flashline home"><span class="mark" aria-hidden="true"></span>FLASHLINE</a>
+      <div class="navlinks"><a href="#why">Why speed?</a><a class="nav-cta" href="#access">Get early access</a></div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" id="top">
+      <div>
+        <p class="eyebrow">The instant ticket queue</p>
+        <h1>First in.<span>Fast out.</span></h1>
+        <p class="lead">When tickets disappear in seconds, your queue can’t take minutes. Flashline gets real fans from drop to checkout at full speed.</p>
+        <a class="button" href="#access">Join the fast lane</a>
+      </div>
+      <div class="queue" aria-label="Example live ticket queue status">
+        <div class="queue-top"><span>FL / Drop 021</span><span class="live"><i class="dot" aria-hidden="true"></i>Live</span></div>
+        <div class="ticket">
+          <p class="ticket-label">You’re in line for</p><h2>Night Shift</h2><p>Berlin · 21 September · 20:00</p>
+          <div class="progress" aria-hidden="true"><span></span></div>
+          <div class="queue-meta"><span>Position <strong>184</strong></span><span>Est. wait <strong>00:08</strong></span></div>
+        </div>
+      </div>
+    </section>
+    <div class="ticker" aria-hidden="true"><div class="ticker-inner wrap"><span><b>●</b> Queue open</span><span>Edge-ready</span><span>Zero refresh</span><span>Built for the drop</span></div></div>
+
+    <section class="why wrap" id="why">
+      <div><p class="kicker">Why every millisecond matters</p><h2>The drop waits for no one.</h2></div>
+      <div class="why-copy"><p><strong>High demand exposes slow systems.</strong> Pages stall, refreshes multiply, and real fans lose their place. Flashline keeps the line moving with an edge-first queue engineered for sudden, massive traffic.</p><p>No bloated storefront. No mystery spinner. Just a clear path from “live” to “you’re in.”</p></div>
+    </section>
+
+    <section class="wrap" aria-labelledby="feature-title">
+      <p class="kicker">Built for peak pressure</p><h2 id="feature-title" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Flashline features</h2>
+      <div class="features">
+        <article class="feature"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 5 14h7l-1 8 8-12h-7l1-8Z"/></svg></span><h3>Edge-first entry</h3><p>Route fans to the nearest edge so the queue opens without the round trip.</p></article>
+        <article class="feature"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2M4 4l2 2m12-2-2 2"/></svg></span><h3>Zero-refresh status</h3><p>Position and wait estimates update quietly. No reload race. No lost place.</p></article>
+        <article class="feature"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h4l2-6 4 12 2-6h4M4 4v16h16"/></svg></span><h3>Spike-proof by design</h3><p>Traffic is shaped before checkout, protecting inventory when demand explodes.</p></article>
+        <article class="feature"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6M4 3h16v18H4z"/></svg></span><h3>Fair, signed entry</h3><p>Cryptographic queue tokens keep bots from jumping ahead of genuine fans.</p></article>
+      </div>
+    </section>
+
+    <section class="proof" aria-labelledby="proof-title">
+      <div class="wrap"><div class="proof-head"><h2 id="proof-title">Speed, measured.</h2><p>Product performance targets under planned production load. Final results vary by deployment, device, and network.</p></div>
+        <div class="stats"><div class="stat"><span class="number">0.4<span class="unit">s</span></span><span class="stat-label">Target first paint</span></div><div class="stat"><span class="number">99.99<span class="unit">%</span></span><span class="stat-label">Availability target</span></div><div class="stat"><span class="number">&lt;50<span class="unit">ms</span></span><span class="stat-label">Target edge response</span></div></div>
+      </div>
+    </section>
+
+    <section class="cta wrap" id="access"><div><p class="kicker">Your next drop starts here</p><h2>Don’t let slow sell out first.</h2></div><a class="button" href="mailto:drops@flashline.example?subject=Flashline%20early%20access">Get early access</a></section>
+  </main>
+  <footer><div class="footer-inner wrap"><a class="logo" href="#top"><span class="mark" aria-hidden="true"></span>FLASHLINE</a><span>Fast by design. © 2026 Flashline.</span></div></footer>
+</body>
+</html>
